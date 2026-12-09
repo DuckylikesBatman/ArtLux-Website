@@ -622,6 +622,7 @@
       <p class="lightbox__meta" data-i18n="gallery.lb.meta">Original Artwork · ArtLux</p>
       <p class="lightbox__size" hidden></p>
       <p class="lightbox__dims" data-i18n="gallery.lb.dims">Sizes vary by piece — ask us for exact dimensions and availability.</p>
+      <p class="lightbox__avail"></p>
       <a class="lightbox__cta" id="lbInquire" href="contact.html" data-i18n="gallery.lb.inquire">Inquire About This Piece</a>
       <p class="lightbox__note"><span data-i18n="gallery.lb.note">Looking for a custom size or a similar piece?</span> <a href="commission.html" data-i18n="gallery.lb.talk">Let's talk</a>.</p>
     </div>
@@ -761,6 +762,7 @@ const lbImg     = lightbox.querySelector('.lightbox__img');
 const lbTitle   = lightbox.querySelector('.lightbox__title');
 const lbSize    = lightbox.querySelector('.lightbox__size');
 const lbDims    = lightbox.querySelector('.lightbox__dims');
+const lbAvail   = lightbox.querySelector('.lightbox__avail');
 const lbInquire = document.getElementById('lbInquire');
 
 let lbIndex = -1;
@@ -782,6 +784,11 @@ function showInLb(item) {
     lbSize.hidden = true;
     lbDims.hidden = false;
   }
+
+  const isOut = item.dataset.avail === 'out';
+  lbAvail.textContent = ArtLuxLang.t(isOut ? 'gallery.lb.avail.out' : 'gallery.lb.avail.in');
+  lbAvail.classList.toggle('is-out', isOut);
+  lbAvail.classList.toggle('is-in', !isOut);
 }
 
 function openLb(index) {

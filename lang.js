@@ -54,6 +54,7 @@
       'commission.p4.text': 'We arrange on-site installation or insured delivery for artwork, depending on the project.',
       /* ── Configurator ── */
       'commission.form.title': 'Commission Request',
+      'commission.form.referencing': 'Referencing your enquiry about "{project}" — we\'ll keep this in mind as you fill out the request below.',
       'cfg.step1.label': 'Type',
       'cfg.step2.label': 'Dimensions',
       'cfg.step3.label': 'Details',
@@ -130,6 +131,7 @@
       'cfg.upload.text': 'Drag &amp; drop photos here, or',
       'cfg.upload.browse': 'browse',
       'cfg.upload.sub': 'JPG, PNG, PDF · Max 10 MB per file',
+      'cfg.consent.text': 'I agree to the <a href="ToS.html" target="_blank" rel="noopener">Terms of Service</a>, including ArtLux\'s right to display my commissioned work for promotional purposes unless otherwise agreed in writing.',
       'cfg.btn.submit': 'Submit Commission Request',
       /* ── FAQ ── */
       'faq.title': 'Frequently Asked Questions',
@@ -283,6 +285,8 @@
       'gallery.count.pieces': 'curated pieces',
       'gallery.lb.meta': 'Original Artwork · ArtLux',
       'gallery.lb.dims': 'Sizes vary by piece — ask us for exact dimensions and availability.',
+      'gallery.lb.avail.in': 'Available',
+      'gallery.lb.avail.out': 'Currently Commissioned',
       'gallery.lb.inquire': 'Inquire About This Piece',
       'gallery.lb.note': 'Looking for a custom size or a similar piece?',
       'gallery.lb.talk': 'Let’s talk',
@@ -484,6 +488,7 @@
       'commission.p4.text': 'نرتّب التنفيذ في الموقع أو توصيل العمل الفني مع التأمين، بحسب المشروع.',
       /* ── Configurator ── */
       'commission.form.title': 'طلب عمل فني',
+      'commission.form.referencing': 'بالإشارة إلى استفسارك حول "{project}" — سنأخذ ذلك بعين الاعتبار أثناء تعبئة الطلب أدناه.',
       'cfg.step1.label': 'النوع',
       'cfg.step2.label': 'الأبعاد',
       'cfg.step3.label': 'التفاصيل',
@@ -560,6 +565,7 @@
       'cfg.upload.text': 'اسحب الصور هنا، أو',
       'cfg.upload.browse': 'تصفح',
       'cfg.upload.sub': 'JPG، PNG، PDF · الحد الأقصى ١٠ ميجا',
+      'cfg.consent.text': 'أوافق على <a href="ToS.html" target="_blank" rel="noopener">شروط الخدمة</a>، بما في ذلك حق ArtLux في عرض العمل الفني المطلوب لأغراض الترويج ما لم يُتفق على خلاف ذلك كتابيًا.',
       'cfg.btn.submit': 'إرسال طلب العمل الفني',
       /* ── FAQ ── */
       'faq.title': 'أسئلة شائعة',
@@ -713,6 +719,8 @@
       'gallery.count.pieces': 'قطعة مختارة',
       'gallery.lb.meta': 'عمل فني أصلي · ArtLux',
       'gallery.lb.dims': 'تختلف المقاسات حسب القطعة — تواصل معنا لمعرفة الأبعاد الدقيقة والتوفر.',
+      'gallery.lb.avail.in': 'متوفرة',
+      'gallery.lb.avail.out': 'محجوزة حاليًا كعمل مخصص',
       'gallery.lb.inquire': 'استفسر عن هذه القطعة',
       'gallery.lb.note': 'تبحث عن مقاس مخصص أو قطعة مشابهة؟',
       'gallery.lb.talk': 'لنتحدث',

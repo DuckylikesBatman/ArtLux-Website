@@ -139,6 +139,7 @@
     <section id="request-form" class="section form-section" aria-labelledby="form-heading">
       <div class="container">
         <h2 id="form-heading" class="section-title" data-i18n="commission.form.title">Commission Request</h2>
+        <p id="projectReference" class="project-reference" hidden></p>
 
         <!-- Step indicator -->
         <div class="cfg-steps" role="group" aria-label="Commission steps">
@@ -466,6 +467,13 @@
 
             </div><!-- /form-grid -->
 
+            <div class="form-group full-width consent-group">
+              <label class="consent-check">
+                <input type="checkbox" id="cfgConsent" name="consent" required>
+                <span data-i18n="cfg.consent.text">I agree to the <a href="ToS.html" target="_blank" rel="noopener">Terms of Service</a>, including ArtLux's right to display my commissioned work for promotional purposes unless otherwise agreed in writing.</span>
+              </label>
+            </div>
+
             <div class="cfg-nav">
               <button type="button" class="cfg-btn cfg-btn--back" id="cfgBack3">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
@@ -628,6 +636,18 @@
     const form = document.getElementById('commissionForm');
     const project = new URLSearchParams(location.search).get('project');
     if (project) form.elements['reference-project'].defaultValue = project.slice(0, 120);
+
+    /* Waits for DOMContentLoaded since lang.js (ArtLuxLang) is deferred
+       and hasn't necessarily run yet at this point in parsing. */
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!project) return;
+      const safeProject = project.slice(0, 120);
+      const ref = document.getElementById('projectReference');
+      if (ref) {
+        ref.textContent = ArtLuxLang.t('commission.form.referencing').replace('{project}', safeProject);
+        ref.hidden = false;
+      }
+    });
     const panels = [...form.querySelectorAll('.cfg-panel')];
     const dots = [...document.querySelectorAll('[id^="cfgStepDot"]')];
     const lines = [...document.querySelectorAll('.cfg-step-line')];

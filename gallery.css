@@ -301,6 +301,38 @@
   margin-top: .5rem;
 }
 
+.lightbox__avail {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: .7rem;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.lightbox__avail::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.lightbox__avail.is-in {
+  color: #9bbf9b;
+}
+.lightbox__avail.is-in::before {
+  background: #9bbf9b;
+}
+
+.lightbox__avail.is-out {
+  color: rgba(190, 141, 104, 0.95);
+}
+.lightbox__avail.is-out::before {
+  background: rgba(190, 141, 104, 0.95);
+}
+
 .lightbox__cta {
   display: inline-flex;
   align-items: center;
