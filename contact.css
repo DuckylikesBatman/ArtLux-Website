@@ -29,6 +29,21 @@
   gap: 1.4rem;
 }
 
+.contact-form__hint {
+  margin: 0 0 .4rem;
+  padding: .85rem 1.1rem;
+  background: var(--gold-light, rgba(190, 141, 104, 0.1));
+  border: 1px solid var(--gold-500, #be8d68);
+  color: var(--gold-text, #8a5b35);
+  font-size: .82rem;
+  line-height: 1.55;
+}
+.contact-form__hint a {
+  color: inherit;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
 .form-row {
   display: flex;
   flex-direction: column;

@@ -763,6 +763,28 @@
     font-size: 0.85rem;
   }
 
+  .flb__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: 1.4rem;
+    padding: .78rem 1.8rem;
+    border: 1.5px solid rgba(217, 191, 171, 0.4);
+    color: #f7f0e6;
+    font-family: 'Inter', sans-serif;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background .3s ease, border-color .3s ease, transform .26s ease;
+  }
+  .flb__cta:hover {
+    background: rgba(190, 141, 104, 0.14);
+    border-color: var(--gold-500, #be8d68);
+    transform: translateY(-2px);
+  }
+
   .offer {
     background: var(--surface-soft);
     border-block: 1px solid rgba(190, 141, 104, 0.16);

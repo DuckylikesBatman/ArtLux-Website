@@ -94,8 +94,15 @@
 
   <!-- ======= CONTROLS ======= -->
   <div class="gallery-controls container" role="region" aria-label="Gallery controls">
+    <div class="gallery-filters" role="group" aria-label="Filter by medium">
+      <button type="button" class="gallery-filter active" data-filter="all" data-i18n="gallery.filter.all">All</button>
+      <button type="button" class="gallery-filter" data-filter="acrylic-canvas" data-i18n="gallery.filter.acrylicCanvas">Acrylic on Canvas</button>
+      <button type="button" class="gallery-filter" data-filter="mixed-media" data-i18n="gallery.filter.mixedMedia">Mixed Media</button>
+      <button type="button" class="gallery-filter" data-filter="acrylic-woodboard" data-i18n="gallery.filter.acrylicWoodboard">Acrylic on Woodboard</button>
+      <button type="button" class="gallery-filter" data-filter="diptych" data-i18n="gallery.filter.diptych">Diptychs</button>
+    </div>
     <span class="gallery-count" aria-live="polite">
-      <span data-i18n="gallery.count.showing">Showing</span> <span id="countNum">32</span> <span data-i18n="gallery.count.pieces">curated pieces</span>
+      <span data-i18n="gallery.count.showing">Showing</span> <span id="countNum">49</span> <span data-i18n="gallery.count.pieces">curated pieces</span>
     </span>
   </div>
 
@@ -754,6 +761,53 @@ window.addEventListener('resize', () => {
 });
 
 layoutMasonry();
+
+/* ── Medium filter ──
+   Derives each item's medium/diptych category from the data-i18n key
+   already on its .gallery-item__med element, so the filter stays in
+   sync with whatever medium text is actually displayed — no separate
+   data to keep up to date. */
+const MEDIUM_CATEGORY = {
+  'medium.acrylic-canvas': 'acrylic-canvas',
+  'medium.acrylic-canvas-diptych': 'acrylic-canvas',
+  'medium.mixed-canvas': 'mixed-media',
+  'medium.mixed-diptych': 'mixed-media',
+  'medium.mixed-relief-diptych': 'mixed-media',
+  'medium.mixed-paper': 'mixed-media',
+  'medium.oil-canvas': 'oil-canvas',
+  'medium.acrylic-woodboard': 'acrylic-woodboard',
+  'medium.acrylic-woodboard-diptych': 'acrylic-woodboard'
+};
+items.forEach(item => {
+  const medEl = item.querySelector('.gallery-item__med');
+  const medKey = (medEl && medEl.dataset.i18n) || '';
+  item.dataset.filterMedium = MEDIUM_CATEGORY[medKey] || 'other';
+  item.dataset.filterDiptych = /diptych/.test(medKey) ? 'true' : 'false';
+});
+
+const filterButtons = document.querySelectorAll('.gallery-filter');
+const countNum = document.getElementById('countNum');
+let activeFilter = 'all';
+
+function applyFilter() {
+  let visible = 0;
+  items.forEach(item => {
+    const match = activeFilter === 'all'
+      || (activeFilter === 'diptych' ? item.dataset.filterDiptych === 'true' : item.dataset.filterMedium === activeFilter);
+    item.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+  if (countNum) countNum.textContent = visible;
+  layoutMasonry();
+}
+
+filterButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeFilter = btn.dataset.filter;
+    filterButtons.forEach(b => b.classList.toggle('active', b === btn));
+    applyFilter();
+  });
+});
 
 /* ── Lightbox ── */
 const lightbox  = document.getElementById('lightbox');
