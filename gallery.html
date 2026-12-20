@@ -95,11 +95,11 @@
   <!-- ======= CONTROLS ======= -->
   <div class="gallery-controls container" role="region" aria-label="Gallery controls">
     <div class="gallery-filters" role="group" aria-label="Filter by medium">
-      <button type="button" class="gallery-filter active" data-filter="all" data-i18n="gallery.filter.all">All</button>
-      <button type="button" class="gallery-filter" data-filter="acrylic-canvas" data-i18n="gallery.filter.acrylicCanvas">Acrylic on Canvas</button>
-      <button type="button" class="gallery-filter" data-filter="mixed-media" data-i18n="gallery.filter.mixedMedia">Mixed Media</button>
-      <button type="button" class="gallery-filter" data-filter="acrylic-woodboard" data-i18n="gallery.filter.acrylicWoodboard">Acrylic on Woodboard</button>
-      <button type="button" class="gallery-filter" data-filter="diptych" data-i18n="gallery.filter.diptych">Diptychs</button>
+      <button type="button" class="gallery-filter active" aria-pressed="true" data-filter="all" data-i18n="gallery.filter.all">All</button>
+      <button type="button" class="gallery-filter" aria-pressed="false" data-filter="acrylic-canvas" data-i18n="gallery.filter.acrylicCanvas">Acrylic on Canvas</button>
+      <button type="button" class="gallery-filter" aria-pressed="false" data-filter="mixed-media" data-i18n="gallery.filter.mixedMedia">Mixed Media</button>
+      <button type="button" class="gallery-filter" aria-pressed="false" data-filter="acrylic-woodboard" data-i18n="gallery.filter.acrylicWoodboard">Acrylic on Woodboard</button>
+      <button type="button" class="gallery-filter" aria-pressed="false" data-filter="diptych" data-i18n="gallery.filter.diptych">Diptychs</button>
     </div>
     <span class="gallery-count" aria-live="polite">
       <span data-i18n="gallery.count.showing">Showing</span> <span id="countNum">49</span> <span data-i18n="gallery.count.pieces">curated pieces</span>
@@ -804,7 +804,11 @@ function applyFilter() {
 filterButtons.forEach(btn => {
   btn.addEventListener('click', () => {
     activeFilter = btn.dataset.filter;
-    filterButtons.forEach(b => b.classList.toggle('active', b === btn));
+    filterButtons.forEach(b => {
+      const isActive = b === btn;
+      b.classList.toggle('active', isActive);
+      b.setAttribute('aria-pressed', String(isActive));
+    });
     applyFilter();
   });
 });
