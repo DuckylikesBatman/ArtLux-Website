@@ -62,7 +62,7 @@ body.notfound-page {
 .nf-details summary {
   cursor: pointer;
   font-weight: 600;
-  color: #6b2e2e;
+  color: #2e2b27;
   list-style: none;
 }
 .nf-details summary::-webkit-details-marker { display: none; }
