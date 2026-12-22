@@ -88,6 +88,30 @@
     }
   }
 
+  /* Scroll reveal: reveal.js adds .js-ready to <html> and tags repeating
+     content blocks with .al-reveal, then adds .is-visible as each one
+     enters the viewport. Gated behind .js-ready so content stays fully
+     visible with JavaScript disabled, and behind prefers-reduced-motion
+     so motion-sensitive visitors see everything immediately. Only
+     opacity is ever animated here — never transform — since several of
+     the tagged components (.gallery-item, .project-card, etc.) already
+     own a :hover transform/transition and a persisted animated
+     transform would outrank and break that hover state permanently. */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js-ready .al-reveal {
+      opacity: 0;
+    }
+
+    html.js-ready .al-reveal.is-visible {
+      animation: al-reveal-in 0.7s var(--ease) both;
+    }
+  }
+
+  @keyframes al-reveal-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
   body {
     font-family: var(--ff-sans);
     font-size: var(--fs-body);
@@ -314,6 +338,18 @@
     object-fit: cover;
     object-position: center 30%;
     filter: saturate(0.92) brightness(0.98) contrast(1.02);
+  }
+
+  /* Slow continuous zoom so the hero photo never sits perfectly still. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__bg {
+      animation: hero-ken-burns 26s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes hero-ken-burns {
+    from { transform: scale(1); }
+    to   { transform: scale(1.08); }
   }
 
   .hero::before {
