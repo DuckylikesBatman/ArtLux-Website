@@ -8,13 +8,13 @@
     --al-ink-soft: #171310;
     --al-cream: #f7f0e6;
     --al-cream-soft: #efe2d1;
-    --al-gold: #b8532b;
-    --al-gold-light: #de9172;
-    --al-gold-dark: #5b2915;
+    --al-gold: #9c6b1f;
+    --al-gold-light: #e4b977;
+    --al-gold-dark: #553a11;
     --al-muted-light: rgba(247, 240, 230, 0.72);
     --al-muted-dark: #5f5a52;
     --al-border-light: rgba(247, 240, 230, 0.14);
-    --al-border-gold: rgba(184, 83, 43, 0.24);
+    --al-border-gold: rgba(156, 107, 31, 0.24);
     --al-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
     --al-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   }
@@ -103,10 +103,9 @@
     flex-shrink: 0;
   }
   
-  /* Logo "Lux" stays the original bronze regardless of the sitewide
-     accent color — a deliberate brand-mark exception. */
+  /* Logo "Lux" now matches the sitewide accent color. */
   .al-logo em {
-    color: #be8d68;
+    color: var(--al-gold-light);
     font-style: normal;
   }
   
@@ -125,6 +124,10 @@
   /* Light header — homepage (transparent nav over light hero) */
   .al-header--light .al-logo {
     color: var(--al-ink);
+  }
+
+  .al-header--light .al-logo em {
+    color: var(--al-gold-dark);
   }
 
   .al-header--light .al-logo::after {
@@ -351,7 +354,7 @@
     border-radius: 0;
     background: transparent;
     color: var(--al-gold-light) !important;
-    border: 1.5px solid rgba(184, 83, 43, 0.45);
+    border: 1.5px solid rgba(156, 107, 31, 0.45);
     font-family: "Inter", system-ui, sans-serif;
     font-size: 0.8rem !important;
     font-weight: 700;
@@ -400,7 +403,7 @@
   }
 
   .footer-logo span {
-    color: #98653e;
+    color: var(--al-gold-dark);
     font-style: italic;
   }
 
@@ -536,11 +539,11 @@
     height: 54px;
     border-radius: 0;
     background: #0f0d0b;
-    border: 1.5px solid rgba(184, 83, 43, 0.45);
+    border: 1.5px solid rgba(156, 107, 31, 0.45);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32), 0 2px 8px rgba(184, 83, 43, 0.12);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32), 0 2px 8px rgba(156, 107, 31, 0.12);
     transition:
       transform 0.25s var(--al-ease),
       box-shadow 0.25s var(--al-ease),
@@ -551,8 +554,8 @@
   .wa-btn:hover {
     transform: translateY(-3px);
     background: #1a1612;
-    border-color: rgba(184, 83, 43, 0.75);
-    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.36), 0 4px 12px rgba(184, 83, 43, 0.22);
+    border-color: rgba(156, 107, 31, 0.75);
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.36), 0 4px 12px rgba(156, 107, 31, 0.22);
   }
 
   .wa-btn svg {
@@ -600,8 +603,8 @@
 
   .back-top.visible:hover {
     background: rgba(25, 20, 15, 0.96);
-    border-color: rgba(184, 83, 43, 0.65);
-    box-shadow: 0 6px 18px rgba(184, 83, 43, 0.2);
+    border-color: rgba(156, 107, 31, 0.65);
+    box-shadow: 0 6px 18px rgba(156, 107, 31, 0.2);
   }
   
   .back-top.visible {
@@ -846,7 +849,7 @@
     gap: 4px;
     margin-top: 1rem;
     padding: 0.6rem 1.2rem;
-    border: 1px solid rgba(184, 83, 43, 0.2);
+    border: 1px solid rgba(156, 107, 31, 0.2);
     border-radius: 0;
   }
 

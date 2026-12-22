@@ -48,8 +48,8 @@
 }
 
 .gallery-filter:hover {
-  border-color: var(--gold-500, #b8532b);
-  color: var(--gold-text, #b8532b);
+  border-color: var(--gold-500, #9c6b1f);
+  color: var(--gold-text, #9c6b1f);
 }
 
 .gallery-filter.active {
@@ -95,8 +95,8 @@
 
 .gallery-item:hover {
   transform: translateY(-6px);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(184, 83, 43, 0.18);
-  border-color: rgba(184, 83, 43, 0.45);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(156, 107, 31, 0.18);
+  border-color: rgba(156, 107, 31, 0.45);
 }
 
 .gallery-item__inner {
@@ -177,7 +177,7 @@
   top: .8rem;
   right: .8rem;
   z-index: 10;
-  background: rgba(184, 83, 43,.92);
+  background: rgba(156, 107, 31,.92);
   color: #fff;
   font-size: .62rem;
   font-weight: 700;
@@ -384,8 +384,8 @@
 }
 
 .lightbox__cta:hover {
-  background: rgba(184, 83, 43, 0.14);
-  border-color: var(--gold-500, #b8532b);
+  background: rgba(156, 107, 31, 0.14);
+  border-color: var(--gold-500, #9c6b1f);
   transform: translateY(-2px);
 }
 
@@ -402,7 +402,7 @@
 }
 
 .lightbox__note a:hover {
-  color: var(--gold-300, #de9172);
+  color: var(--gold-300, #e4b977);
 }
 
 /* ─── RESPONSIVE ──────────────────────────────────────────── */
