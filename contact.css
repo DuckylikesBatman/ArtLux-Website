@@ -32,9 +32,9 @@
 .contact-form__hint {
   margin: 0 0 .4rem;
   padding: .85rem 1.1rem;
-  background: var(--gold-light, rgba(31, 45, 61, 0.1));
-  border: 1px solid var(--gold-500, #1f2d3d);
-  color: var(--gold-text, #1f2d3d);
+  background: var(--gold-light, rgba(184, 83, 43, 0.1));
+  border: 1px solid var(--gold-500, #b8532b);
+  color: var(--gold-text, #b8532b);
   font-size: .82rem;
   line-height: 1.55;
 }
@@ -74,8 +74,8 @@
 .form-row input:focus,
 .form-row textarea:focus {
   outline: none;
-  border-color: var(--gold-500, #1f2d3d);
-  box-shadow: 0 0 0 3px rgba(31, 45, 61,.12);
+  border-color: var(--gold-500, #b8532b);
+  box-shadow: 0 0 0 3px rgba(184, 83, 43,.12);
 }
 
 .form-row textarea {
@@ -110,7 +110,7 @@
   border-radius: var(--radius-lg);
   padding: 1.8rem 2rem;
   border: 1px solid rgba(0,0,0,.16);
-  box-shadow: 0 3px 18px rgba(31, 45, 61, 0.05);
+  box-shadow: 0 3px 18px rgba(184, 83, 43, 0.05);
   transition: transform .24s cubic-bezier(.22,.61,.36,1), box-shadow .28s, border-color .24s;
 }
 .info-card > * {
@@ -120,8 +120,8 @@
 
 .info-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 36px rgba(31, 45, 61, 0.1);
-  border-color: rgba(31, 45, 61,.35);
+  box-shadow: 0 12px 36px rgba(184, 83, 43, 0.1);
+  border-color: rgba(184, 83, 43,.35);
 }
 
 .info-card h2 {
@@ -137,7 +137,7 @@
 
 .info-icon {
   width: 20px; height: 20px;
-  stroke: var(--gold-500, #1f2d3d);
+  stroke: var(--gold-500, #b8532b);
   fill: none;
   flex-shrink: 0;
 }
@@ -163,7 +163,7 @@
 
 .contact-icon {
   width: 17px; height: 17px;
-  stroke: var(--gold-500, #1f2d3d);
+  stroke: var(--gold-500, #b8532b);
   fill: none;
   flex-shrink: 0;
   margin-top: 2px;
@@ -177,7 +177,7 @@
   transition: color .22s;
   line-height: 1.5;
 }
-.contact-item a:hover { color: var(--gold-text, #1f2d3d); }
+.contact-item a:hover { color: var(--gold-text, #b8532b); }
 
 .info-card ul {
   margin-left: 1.1rem;
@@ -210,7 +210,7 @@
   position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0 8px 32px rgba(31, 45, 61, 0.1);
+  box-shadow: 0 8px 32px rgba(184, 83, 43, 0.1);
   border: 1px solid rgba(0,0,0,.16);
 }
 
