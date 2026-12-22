@@ -103,8 +103,10 @@
     flex-shrink: 0;
   }
   
+  /* Logo "Lux" stays the original bronze regardless of the sitewide
+     accent color — a deliberate brand-mark exception. */
   .al-logo em {
-    color: var(--al-gold-light);
+    color: #be8d68;
     font-style: normal;
   }
   
@@ -123,10 +125,6 @@
   /* Light header — homepage (transparent nav over light hero) */
   .al-header--light .al-logo {
     color: var(--al-ink);
-  }
-
-  .al-header--light .al-logo em {
-    color: var(--al-gold-dark);
   }
 
   .al-header--light .al-logo::after {
@@ -402,7 +400,7 @@
   }
 
   .footer-logo span {
-    color: var(--al-gold-dark);
+    color: #98653e;
     font-style: italic;
   }
 
