@@ -221,7 +221,7 @@
             </div>
             <h3 class="step__title" data-i18n="home.offer2.title">Furniture Painting &amp; Restoration</h3>
             <p class="step__text" data-i18n="home.offer2.text">Expert refinishing, custom-painted finishes, and antique restoration to revive furniture.</p>
-            <button type="button" class="step__link" id="furnitureViewBtn" data-i18n="home.offer2.viewLink">View Examples &rarr;</button>
+            <a href="restoration.html" class="step__link" data-i18n="home.offer2.viewLink">View Examples &rarr;</a>
           </li>
           <li class="step">
             <div class="step__num offer__icon offer__icon--paint" aria-hidden="true">
@@ -502,6 +502,7 @@
           <li><a href="index.html" data-i18n="nav.home">Home</a></li>
           <li><a href="projects.html" data-i18n="nav.projects">Projects</a></li>
           <li><a href="gallery.html" data-i18n="nav.gallery">Gallery</a></li>
+          <li><a href="restoration.html" data-i18n="nav.restoration">Furniture Restoration</a></li>
           <li><a href="commission.html" data-i18n="nav.commission">Commission</a></li>
           <li><a href="about.html" data-i18n="nav.about">About</a></li>
           <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
@@ -537,27 +538,6 @@
       &copy; <span class="yr">2026</span> ArtLux. All rights reserved.
     </div>
   </footer>
-
-  <!-- Furniture restoration examples lightbox -->
-  <div class="flb" id="furnitureLightbox" role="dialog" aria-modal="true" aria-label="Furniture restoration examples">
-    <div class="flb__bd" id="furnitureLightboxBackdrop"></div>
-    <div class="flb__box">
-      <button class="flb__close" id="furnitureLightboxClose" aria-label="Close">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-      <button class="flb__nav flb__prev" id="furnitureLightboxPrev" aria-label="Previous">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-7 6 7 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <figure class="flb__figure">
-        <img id="furnitureLightboxImg" alt="">
-        <figcaption id="furnitureLightboxCaption"></figcaption>
-        <a class="flb__cta" href="commission.html?project=Furniture%20Restoration#request-form" data-i18n="home.furniture.cta">Commission a Restoration &rarr;</a>
-      </figure>
-      <button class="flb__nav flb__next" id="furnitureLightboxNext" aria-label="Next">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l7 6-7 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-    </div>
-  </div>
 
   <!-- Floating actions -->
   <a href="https://wa.me/9613683127" class="wa-btn" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
@@ -624,50 +604,6 @@
     if (featuredHeader) waIo.observe(featuredHeader);
   }
   document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear();});
-
-  /* ── Furniture restoration examples lightbox ── */
-  (function () {
-    var images = [
-      { src: 'Images/artlux-furniture-4.jpg', alt: 'Hand-restored chest of drawers with custom green patina finish' },
-      { src: 'Images/artlux-furniture-1.jpg', alt: 'Hand-painted panel doors with ribbon and floral motifs' },
-      { src: 'Images/artlux-furniture-2.jpg', alt: 'Round side table with hand-painted floral border' },
-      { src: 'Images/artlux-furniture-3.jpg', alt: 'Gold-leafed console table with antiqued mirrored top' }
-    ];
-    var btn = document.getElementById('furnitureViewBtn');
-    var lb = document.getElementById('furnitureLightbox');
-    if (!btn || !lb) return;
-    var img = document.getElementById('furnitureLightboxImg');
-    var caption = document.getElementById('furnitureLightboxCaption');
-    var cur = 0;
-
-    function show(i) {
-      cur = (i + images.length) % images.length;
-      img.src = images[cur].src;
-      img.alt = images[cur].alt;
-      caption.textContent = images[cur].alt;
-    }
-    function open() {
-      show(0);
-      lb.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-    function close() {
-      lb.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
-    btn.addEventListener('click', open);
-    document.getElementById('furnitureLightboxClose').addEventListener('click', close);
-    document.getElementById('furnitureLightboxBackdrop').addEventListener('click', close);
-    document.getElementById('furnitureLightboxPrev').addEventListener('click', function () { show(cur - 1); });
-    document.getElementById('furnitureLightboxNext').addEventListener('click', function () { show(cur + 1); });
-    document.addEventListener('keydown', function (e) {
-      if (!lb.classList.contains('open')) return;
-      if (e.key === 'Escape') close();
-      if (e.key === 'ArrowLeft') show(cur - 1);
-      if (e.key === 'ArrowRight') show(cur + 1);
-    });
-  }());
   </script>
   <script src="lang.js" defer></script>
   <script src="consent.js" defer></script>
