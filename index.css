@@ -882,7 +882,112 @@
     margin-top: var(--s-10);
     text-align: center;
   }
-  
+
+  /* ============================================================
+     RESTORATION — before/after drag slider
+     ============================================================ */
+
+  .restoration {
+    background: var(--bg);
+  }
+
+  .ba-slider {
+    max-width: 1100px;
+    margin-inline: auto;
+  }
+
+  .ba-slider__frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1600 / 356;
+    overflow: hidden;
+    border: var(--brd-gold);
+    box-shadow: var(--shadow-lg);
+    background: var(--surface-soft);
+    cursor: ew-resize;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .ba-slider__frame picture,
+  .ba-slider__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .ba-slider__before {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 50% 0 0);
+  }
+
+  .ba-slider__tag {
+    position: absolute;
+    top: var(--s-4);
+    z-index: 2;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff;
+    background: rgba(17, 17, 16, 0.55);
+    backdrop-filter: blur(2px);
+  }
+
+  .ba-slider__tag--before { left: var(--s-4); }
+  .ba-slider__tag--after { right: var(--s-4); }
+
+  .ba-slider__handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    z-index: 3;
+    width: 3px;
+    background: #fff;
+    transform: translateX(-50%);
+    cursor: ew-resize;
+  }
+
+  .ba-slider__grip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--primary);
+    box-shadow: var(--shadow-md);
+    transform: translate(-50%, -50%);
+  }
+
+  .ba-slider__handle:focus-visible .ba-slider__grip {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 560px) {
+    .ba-slider__tag {
+      padding: 0.25rem 0.6rem;
+      font-size: 0.6rem;
+    }
+
+    .ba-slider__grip {
+      width: 34px;
+      height: 34px;
+    }
+  }
+
   /* ============================================================
      FEATURED WORKS
      ============================================================ */

@@ -239,6 +239,45 @@
       </div>
     </section>
 
+    <!-- ======= FURNITURE RESTORATION BEFORE/AFTER ======= -->
+    <section class="section restoration" aria-label="Furniture restoration, before and after">
+      <div class="container">
+        <header class="section__header">
+          <p class="section__eyebrow" data-i18n="home.restoration.eyebrow">See the Transformation</p>
+          <h2 class="section__title" data-i18n="home.restoration.title">Before &amp; After</h2>
+          <p class="section__subtitle" data-i18n="home.restoration.sub">Drag the slider to see how we bring tired, dated furniture back to life.</p>
+        </header>
+
+        <div class="ba-slider" id="baSlider">
+          <div class="ba-slider__frame">
+            <picture>
+              <source srcset="Images/artlux-furniture-restoration-after.webp" type="image/webp">
+              <img class="ba-slider__img" src="Images/artlux-furniture-restoration-after.jpg" width="1600" height="356" alt="Restored dresser with a refreshed hand-painted grey-green finish" loading="lazy" decoding="async">
+            </picture>
+            <div class="ba-slider__before" id="baBefore">
+              <picture>
+                <source srcset="Images/artlux-furniture-restoration-before.webp" type="image/webp">
+                <img class="ba-slider__img" src="Images/artlux-furniture-restoration-before.jpg" width="1600" height="356" alt="Same dresser before restoration, with a worn, flat cream finish" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <span class="ba-slider__tag ba-slider__tag--before" aria-hidden="true" data-i18n="home.restoration.before">Before</span>
+            <span class="ba-slider__tag ba-slider__tag--after" aria-hidden="true" data-i18n="home.restoration.after">After</span>
+            <div class="ba-slider__handle" id="baHandle" role="slider" tabindex="0"
+                 aria-label="Before and after comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <span class="ba-slider__grip" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section__cta">
+          <a class="btn btn--outline" href="commission.html?project=Furniture%20Restoration#request-form" data-i18n="home.furniture.cta">Commission a Restoration &rarr;</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ======= PROCESS ======= -->
     <section id="process" class="section process" aria-label="Our Creative Process">
       <div class="container">
@@ -634,5 +673,6 @@
   <script src="consent.js" defer></script>
 <script src="navigation.js" defer></script>
 <script src="reveal.js" defer></script>
+<script src="ba-slider.js" defer></script>
 </body>
 </html> 
