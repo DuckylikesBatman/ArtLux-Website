@@ -35,7 +35,7 @@
       'nav.about': 'About',
       'nav.contact': 'Contact',
       'nav.commission': 'Commission',
-      'nav.restoration': 'Furniture Restoration',
+      'nav.restoration': 'Restoration',
       /* ── Footer (all pages) ── */
       'footer.tagline': 'Decorative painting, fine murals, and bespoke furniture restoration since 2019.',
       'footer.quicklinks': 'Quick Links',
@@ -497,7 +497,7 @@
       'nav.about': 'من نحن',
       'nav.contact': 'تواصل معنا',
       'nav.commission': 'اطلب عملاً',
-      'nav.restoration': 'ترميم الأثاث',
+      'nav.restoration': 'ترميم',
       /* ── Footer ── */
       'footer.tagline': 'رسم ديكوري، جداريات فنية، وترميم أثاث فاخر منذ ٢٠١٩.',
       'footer.quicklinks': 'روابط سريعة',
