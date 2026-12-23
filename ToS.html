@@ -127,7 +127,8 @@
       </div>
 
       <nav class="policy-toc" aria-label="On this page">
-        <h3 data-i18n="tos.toc.title">On This Page</h3>
+        <details class="policy-toc__details">
+          <summary data-i18n="tos.toc.title">On This Page</summary>
         <ol>
           <li><a href="#introduction" data-i18n="tos.toc.intro">Introduction</a></li>
           <li><a href="#intellectual-property" data-i18n="tos.toc.ip">Intellectual Property</a></li>
@@ -136,6 +137,7 @@
           <li><a href="#governing-law" data-i18n="tos.toc.law">Governing Law</a></li>
           <li><a href="#changes-to-terms" data-i18n="tos.toc.changes">Changes to Terms</a></li>
         </ol>
+        </details>
       </nav>
      </div>
     </div>
@@ -213,6 +215,13 @@ document.querySelectorAll('.policy-toc a[href^="#"]').forEach(function (anchor) 
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 });
+</script>
+<script>
+  var toc = document.querySelector('.policy-toc__details');
+  var widePolicy = matchMedia('(min-width: 1100px)');
+  function setContentsDefault() { toc.open = widePolicy.matches; }
+  setContentsDefault();
+  widePolicy.addEventListener('change', setContentsDefault);
 </script>
 
 <script src="lang.js" defer></script>

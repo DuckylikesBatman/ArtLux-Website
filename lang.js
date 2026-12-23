@@ -386,7 +386,7 @@
       'privacy.children.text': 'Our website is not directed to children under 13. If you believe a child has provided us with personal information, please contact us so we can delete it.',
       'privacy.h.changes': 'Changes to This Policy',
       'privacy.changes.text': 'We may update this policy from time to time. If changes are significant, we will adjust the "Last updated" date and provide notice where appropriate.',
-      'privacy.toc.summary': 'On this page',
+      'privacy.toc.summary': 'On This Page',
       'privacy.toc.collect': 'Information We Collect',
       'privacy.toc.use': 'How We Use',
       'privacy.toc.basis': 'Legal Bases',

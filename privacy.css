@@ -211,16 +211,6 @@ body.policy-page {
   text-decoration-color: rgba(123, 82, 50, 0.35);
 }
 
-.policy-toc h3 {
-  font-family: var(--ff-serif);
-  font-size: 1.05rem;
-  font-weight: 900;
-  color: var(--primary);
-  margin-bottom: 1.1rem;
-  padding-bottom: 0.6rem;
-  border-bottom: 1px solid rgba(156, 107, 31, 0.25);
-}
-
 .policy-toc ol {
   list-style: none;
   padding: 0;
@@ -308,8 +298,8 @@ body.policy-page {
   .policy-toc {
     padding: 1.25rem;
   }
-  
-  .policy-toc h3 {
+
+  .policy-toc__details summary {
     font-size: 1.1rem;
   }
 }
@@ -332,7 +322,11 @@ body.policy-page {
 }
 .policy-toc__details summary {
   cursor: pointer;
-  font-weight: 700;
-  padding-block: .35rem;
+  font-family: var(--ff-serif);
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: var(--primary);
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(156, 107, 31, 0.25);
 }
 .policy-toc__details ol { margin-top: .75rem; }
