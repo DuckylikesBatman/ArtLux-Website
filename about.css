@@ -143,6 +143,24 @@
   stroke: #9c6b1f;
 }
 
+.service-icon--wall {
+  background: var(--craft-wall-light);
+  border-color: var(--craft-wall);
+}
+.service-icon--wall svg { stroke: var(--craft-wall); }
+
+.service-icon--furniture {
+  background: var(--craft-furniture-light);
+  border-color: var(--craft-furniture);
+}
+.service-icon--furniture svg { stroke: var(--craft-furniture); }
+
+.service-icon--paint {
+  background: var(--craft-paint-light);
+  border-color: var(--craft-paint);
+}
+.service-icon--paint svg { stroke: var(--craft-paint); }
+
 .service-card h3 {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.2rem;

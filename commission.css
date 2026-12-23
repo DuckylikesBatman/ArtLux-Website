@@ -536,6 +536,24 @@
   stroke: var(--gold-600, #805819);
 }
 
+.type-card__icon--wall {
+  background: var(--craft-wall-light);
+  border-color: var(--craft-wall);
+}
+.type-card__icon--wall svg { stroke: var(--craft-wall); }
+
+.type-card__icon--furniture {
+  background: var(--craft-furniture-light);
+  border-color: var(--craft-furniture);
+}
+.type-card__icon--furniture svg { stroke: var(--craft-furniture); }
+
+.type-card__icon--paint {
+  background: var(--craft-paint-light);
+  border-color: var(--craft-paint);
+}
+.type-card__icon--paint svg { stroke: var(--craft-paint); }
+
 .type-card__name {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 1rem;
