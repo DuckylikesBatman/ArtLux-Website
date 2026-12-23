@@ -26,18 +26,14 @@
     --warm-muted: #776e63;
 
     /* Craft accent colors — one per core service, pulled from the warm
-       tones already present in the project photography. "-light" tints
-       icon badges and category tags; "-wash" is a much softer tint for
-       full-width section backgrounds, matched to that section's craft. */
+       tones already present in the project photography. Used on icon
+       badges and category tags, never on body backgrounds. */
     --craft-wall: #b8532b;
     --craft-wall-light: rgba(184, 83, 43, 0.1);
-    --craft-wall-wash: rgba(184, 83, 43, 0.14);
     --craft-furniture: #5e7052;
     --craft-furniture-light: rgba(94, 112, 82, 0.1);
-    --craft-furniture-wash: rgba(88, 141, 53, 0.14);
     --craft-paint: #3f5a6b;
     --craft-paint-light: rgba(63, 90, 107, 0.1);
-    --craft-paint-wash: rgba(46, 115, 158, 0.14);
 
     --shadow-sm: 0 1px 3px rgba(20, 16, 12, 0.05);
     --shadow-md: 0 6px 20px rgba(20, 16, 12, 0.07);
@@ -920,7 +916,7 @@
      ============================================================ */
 
   .restoration {
-    background: var(--craft-furniture-wash);
+    background: var(--bg);
   }
 
   .ba-slider {
@@ -1025,7 +1021,7 @@
      ============================================================ */
   
   .featured {
-    background: var(--craft-wall-wash);
+    background: var(--bg);
     position: relative;
     overflow: hidden;
   }
@@ -1197,7 +1193,7 @@
      ============================================================ */
 
   .paintings-feat {
-    background: var(--craft-paint-wash);
+    background: var(--surface-soft);
     padding-block: var(--s-16);
     border-block: 1px solid rgba(156, 107, 31, 0.16);
   }
