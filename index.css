@@ -957,7 +957,14 @@
     margin-bottom: var(--s-1);
     letter-spacing: -0.02em;
   }
-  
+
+  .card__text {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin: 0 0 var(--s-2);
+  }
+
   .card__meta {
     color: var(--warm-muted);
     font-size: 0.7rem;
