@@ -329,6 +329,13 @@
         <p class="proj-modal__type" id="projType"></p>
         <p class="proj-modal__desc" id="projDesc"></p>
         <a href="commission.html" class="btn btn--primary proj-modal__cta" data-i18n="projects.modal.cta">Commission Similar Work</a>
+        <button type="button" class="proj-modal__share" id="projShare">
+          <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" width="14" height="14">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+            <line x1="8.6" y1="10.6" x2="15.4" y2="6.4"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"/>
+          </svg>
+          <span data-i18n="projects.modal.share">Share this project</span>
+        </button>
       </div>
 
     </div>
@@ -341,6 +348,21 @@
     <div class="footer-about">
       <a href="index.html" class="footer-logo">Art<span>Lux</span></a>
       <p data-i18n="footer.tagline">Decorative painting, fine murals, and bespoke furniture restoration since 2019.</p>
+      <p class="newsletter-title" data-i18n="footer.newsletter.title">Stay Updated</p>
+      <form class="newsletter-form" action="https://formspree.io/f/mwprqdjp" method="POST">
+        <label for="newsletterEmail" class="sr-only" data-i18n="footer.newsletter.label">Email address</label>
+        <p class="newsletter-text" data-i18n="footer.newsletter.text">Get notified when new work and projects go live.</p>
+        <div class="newsletter-form__row">
+          <input id="newsletterEmail" name="email" type="email" required autocomplete="email" data-i18n="footer.newsletter.placeholder" placeholder="Your email">
+          <button type="submit" data-i18n="footer.newsletter.submit">Subscribe</button>
+        </div>
+        <input type="hidden" name="_subject" value="ArtLux newsletter signup">
+        <div class="hp" aria-hidden="true">
+          <label for="newsletterHp">Leave this field empty</label>
+          <input id="newsletterHp" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <p class="newsletter-status" aria-live="polite"></p>
+      </form>
     </div>
     <nav class="footer-section footer-links" aria-label="Quick Links">
       <h3 data-i18n="footer.quicklinks">Quick Links</h3>
@@ -735,6 +757,26 @@ window.addEventListener('hashchange', openLinkedProject);
 // Controls
 document.getElementById('projClose').addEventListener('click', closeModal);
 modal.querySelector('.proj-modal__bd').addEventListener('click', closeModal);
+
+const projShare = document.getElementById('projShare');
+const projShareLabel = projShare.querySelector('span');
+projShare.addEventListener('click', async function () {
+  var shareData = {
+    title: titleEl.textContent,
+    text: ArtLuxLang.t('projects.modal.shareText').replace('{title}', titleEl.textContent),
+    url: location.href
+  };
+  if (navigator.share) {
+    try { await navigator.share(shareData); } catch (e) {}
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(location.href);
+    var original = projShareLabel.textContent;
+    projShareLabel.textContent = ArtLuxLang.t('projects.modal.shareCopied');
+    setTimeout(function () { projShareLabel.textContent = original; }, 2000);
+  } catch (e) {}
+});
 prevBtn.addEventListener('click', function() { showImage(activeIdx - 1); });
 nextBtn.addEventListener('click', function() { showImage(activeIdx + 1); });
 
@@ -783,9 +825,11 @@ if (siteFooter && window.IntersectionObserver) {
 }
 document.querySelectorAll('.yr').forEach(function(e){ e.textContent = new Date().getFullYear(); });
 </script>
+<script src="enquiry.js" defer></script>
 <script src="lang.js" defer></script>
 <script src="consent.js" defer></script>
 <script src="navigation.js" defer></script>
 <script src="reveal.js" defer></script>
+<script src="newsletter.js" defer></script>
 </body>
 </html>

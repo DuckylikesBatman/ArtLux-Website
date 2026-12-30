@@ -453,6 +453,31 @@
   margin-top: auto;
 }
 
+.proj-modal__share {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  align-self: flex-start;
+  margin-top: 1rem;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: 'Inter', sans-serif;
+  font-size: .78rem;
+  font-weight: 600;
+  color: #9a9795;
+  cursor: pointer;
+  transition: color .24s ease;
+}
+
+.proj-modal__share:hover {
+  color: var(--gold-text, #9c6b1f);
+}
+
+.proj-modal__share svg {
+  flex: none;
+}
+
 /* ─── STATS BAND ──────────────────────────────────────────── */
 .projects-stats {
   position: relative;

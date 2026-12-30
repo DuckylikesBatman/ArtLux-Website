@@ -414,6 +414,93 @@
     max-width: 260px;
   }
 
+  /* Newsletter signup */
+  .newsletter-title {
+    margin: 1.4rem 0 0;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--al-ink);
+  }
+
+  .newsletter-text {
+    margin: 0.3rem 0 0.75rem;
+    color: rgba(15, 13, 11, 0.55);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    max-width: 260px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    border: 0;
+  }
+
+  .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+  .newsletter-form {
+    max-width: 280px;
+  }
+
+  .newsletter-form__row {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .newsletter-form__row input[type="email"] {
+    flex: 1;
+    min-width: 0;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid rgba(15, 13, 11, 0.18);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    background: #fff;
+    color: var(--al-ink);
+  }
+
+  .newsletter-form__row input[type="email"]:focus {
+    outline: 2px solid var(--al-gold);
+    outline-offset: 1px;
+  }
+
+  .newsletter-form__row button {
+    padding: 0.6rem 0.95rem;
+    border: none;
+    border-radius: 4px;
+    background: var(--al-ink);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.24s var(--al-ease);
+  }
+
+  .newsletter-form__row button:hover {
+    background: var(--al-gold-dark);
+  }
+
+  .newsletter-form__row button:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  .newsletter-status {
+    margin: 0.5rem 0 0;
+    font-size: 0.78rem;
+    min-height: 1em;
+  }
+
+  .newsletter-status.error { color: #b4232c; }
+  .newsletter-status.success { color: #2f6b3a; }
+
   .footer-section h3 {
     font-family: "Inter", system-ui, sans-serif;
     font-size: 0.68rem;

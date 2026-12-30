@@ -123,6 +123,21 @@
       <div class="footer-about">
         <a href="index.html" class="footer-logo">Art<span>Lux</span></a>
         <p data-i18n="footer.tagline">Decorative painting, fine murals, and bespoke furniture restoration since 2019.</p>
+        <p class="newsletter-title" data-i18n="footer.newsletter.title">Stay Updated</p>
+        <form class="newsletter-form" action="https://formspree.io/f/mwprqdjp" method="POST">
+          <label for="newsletterEmail" class="sr-only" data-i18n="footer.newsletter.label">Email address</label>
+          <p class="newsletter-text" data-i18n="footer.newsletter.text">Get notified when new work and projects go live.</p>
+          <div class="newsletter-form__row">
+            <input id="newsletterEmail" name="email" type="email" required autocomplete="email" data-i18n="footer.newsletter.placeholder" placeholder="Your email">
+            <button type="submit" data-i18n="footer.newsletter.submit">Subscribe</button>
+          </div>
+          <input type="hidden" name="_subject" value="ArtLux newsletter signup">
+          <div class="hp" aria-hidden="true">
+            <label for="newsletterHp">Leave this field empty</label>
+            <input id="newsletterHp" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="newsletter-status" aria-live="polite"></p>
+        </form>
       </div>
 
       <nav class="footer-section footer-links" aria-label="Quick Links">
@@ -185,9 +200,11 @@
     document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear();});
   }());
   </script>
+<script src="enquiry.js" defer></script>
 <script src="lang.js" defer></script>
 <script src="consent.js" defer></script>
 <script src="navigation.js" defer></script>
 <script src="reveal.js" defer></script>
+<script src="newsletter.js" defer></script>
 </body>
 </html>

@@ -405,6 +405,31 @@
   color: var(--gold-300, #e4b977);
 }
 
+.lightbox__share {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: .9rem;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: 'Inter', sans-serif;
+  font-size: .78rem;
+  color: rgba(217, 191, 171, 0.85);
+  text-decoration: underline;
+  text-decoration-color: rgba(217, 191, 171, 0.35);
+  cursor: pointer;
+  transition: color .24s var(--ease);
+}
+
+.lightbox__share:hover {
+  color: var(--gold-300, #e4b977);
+}
+
+.lightbox__share svg {
+  flex: none;
+}
+
 /* ─── RESPONSIVE ──────────────────────────────────────────── */
 /* Column count (3 / 2 / 1) is computed in gallery.html's JS masonry layout
    at the same 960px / 360px breakpoints used here; this file only styles
