@@ -2,8 +2,6 @@
 (function () {
   'use strict';
 
-  var LANGS = ['en', 'ar'];
-
   var T = {
     en: {
       'nav.skip': 'Skip to content',
@@ -1016,7 +1014,6 @@
     curLang = lang;
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    localStorage.setItem('artlux-lang', lang);
 
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var key = el.getAttribute('data-i18n');
@@ -1027,12 +1024,6 @@
       } else {
         el.innerHTML = val;
       }
-    });
-
-    document.querySelectorAll('.lang-btn').forEach(function (btn) {
-      var isActive = btn.getAttribute('data-lang') === lang;
-      btn.classList.toggle('active', isActive);
-      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
 
     document.dispatchEvent(new CustomEvent('artlux:langchange', { detail: { lang: lang } }));
@@ -1049,14 +1040,10 @@
   };
 
   function init() {
-    var saved = localStorage.getItem('artlux-lang');
-    var lang = (saved && LANGS.indexOf(saved) !== -1) ? saved : 'en';
-    document.querySelectorAll('.lang-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        applyLang(this.getAttribute('data-lang'));
-      });
-    });
-    applyLang(lang);
+    /* Language is a property of the page's own URL (en/ root vs. /ar/), not a
+       stored user preference — each generated page declares its own locale so
+       that what a visitor (and Google) sees always matches that page's URL. */
+    applyLang(window.ArtLuxPageLang || 'en');
   }
 
   if (document.readyState === 'loading') {
