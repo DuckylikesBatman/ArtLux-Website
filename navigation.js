@@ -35,7 +35,8 @@
     const logo = header?.querySelector('.al-logo');
     if (logo && !logo.inert) background.push(logo);
     background.forEach(node => { node.inert = true; });
-    menu.querySelector('a[aria-current="page"], a.active, a')?.focus({ preventScroll: true });
+    (menu.querySelector('a[aria-current="page"]') || menu.querySelector('a.active') || menu.querySelector('a'))
+      ?.focus({ preventScroll: true });
   }
 
   button.addEventListener('click', () => open ? close() : show());
@@ -63,7 +64,8 @@
   window.addEventListener('resize', () => {
     if (open && !button.getClientRects().length) {
       close(false);
-      header?.querySelector('.al-nav a[aria-current="page"], .al-nav a.active, .al-nav a')?.focus();
+      (header?.querySelector('.al-nav a[aria-current="page"]') || header?.querySelector('.al-nav a.active') || header?.querySelector('.al-nav a'))
+        ?.focus();
     }
   });
 }());

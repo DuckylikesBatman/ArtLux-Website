@@ -962,7 +962,6 @@
     }
   }
 .al-mobile-nav[hidden] { display: none; }
-.al-mobile-nav__link { color: rgba(247, 240, 230, .84); }
 @media (max-height: 610px) {
   .al-mobile-nav {
     justify-content: flex-start;
